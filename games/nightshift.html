@@ -54,6 +54,17 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -->
+<style>
+/* The game remains viewport-sized; scroll below it for portfolio legal links. */
+/* Footer colors mirror the main portfolio footer. */
+:root { --footer-surface: #181716; --footer-copyright: #90877c; --footer-link: #938a80; --footer-active: #c0b5a8; }
+html, body { overflow-y: auto; }
+.portfolio-game-footer { position: relative; z-index: 9999; margin-top: 100vh; min-height: 80px; padding: 20px clamp(20px, 4.5vw, 72px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; background: var(--footer-surface); color: var(--footer-copyright); font: 400 13px/1.6 'DM Sans', Arial, sans-serif; user-select: text; touch-action: pan-y; }
+.portfolio-game-footer a { color: var(--footer-link); text-decoration: none; }
+.portfolio-game-footer a:hover, .portfolio-game-footer a:focus-visible { color: var(--footer-active); text-decoration: underline; }
+.portfolio-game-footer a:focus-visible { outline: 2px solid var(--footer-active); outline-offset: 3px; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap">
 </head>
 <body data-state="loading"><canvas id="world" aria-label="3D driving view"></canvas><div class="vignette" aria-hidden="true"></div>
 <div id="loading" class="center-panel"><span class="eyebrow">AFTER HOURS MOTOR CLUB</span><h1>Warming up the city.</h1><p>Your next great line is waiting.</p></div>
@@ -3911,4 +3922,8 @@ three/build/three.module.js:
    * SPDX-License-Identifier: MIT
    *)
 */
-</script></body></html>
+</script><footer class="portfolio-game-footer">
+<span>© 2026 Matyas Syptak. All rights reserved where applicable.</span>
+<nav aria-label="Legal information"><a href="../copyright.html">Copyright &amp; AI Usage</a><span aria-hidden="true"> · </span><a href="../sources.html">Sources &amp; Licenses</a></nav>
+</footer>
+</body></html>

@@ -6,6 +6,15 @@
   const context = canvas?.getContext('2d', { alpha: false });
   if (!shell || !svg || !context) return;
 
+  // Align the visible edge of the lettering after Playfair Display loads.
+  function alignName() {
+    const lettering = document.getElementById('name-lettering');
+    if (!lettering) return;
+    lettering.setAttribute('x', '0');
+    lettering.setAttribute('x', String(-lettering.getBBox().x));
+  }
+  document.fonts.addEventListener('loadingdone', alignName);
+  requestAnimationFrame(alignName);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const { width: viewWidth, height: viewHeight } = svg.viewBox.baseVal;
   const width = 360;

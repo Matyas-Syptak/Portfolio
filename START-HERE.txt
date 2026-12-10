@@ -1,21 +1,21 @@
-Design Portfolio
-Published version 15
-Source revision 62c7a5322e6ea37a4a7b40b7ad819d68f9daae6a
+Professional Portfolio - Matyas Syptak
 
-This folder contains the published website files. index.html is the home page.
+Preview with automatic refresh
 
-Preview on your computer
+1. Open PowerShell in C:\Users\matya\Desktop\GitHub\Professional Portfolio - Matyas Syptak.
+2. Run node .\preview.mjs with Node.js 20 or newer. No npm install is needed.
+3. Open http://127.0.0.1:4173/ in your browser.
+4. Keep the terminal running while you work. Saved changes to the root HTML pages or files under styles, scripts, images, and games refresh the open preview automatically.
+5. To stop a server you started in PowerShell, press Ctrl+C. To reopen the preview later, open the same URL if the server is still running, or start it again with the command above.
 
-1. Extract the ZIP.
-2. Open a terminal in the extracted Design-Portfolio folder.
-3. Run python3 -m http.server 8000 (or py -m http.server 8000 on Windows).
-4. Open http://localhost:8000 in your browser.
+GitHub Desktop
 
-Host elsewhere
+Open this checkout in GitHub Desktop with File > Add local repository if it is not already listed. The Changes tab shows edits saved to this folder. Review the diffs there before committing or publishing.
 
-Upload the contents of Design-Portfolio as your static site's root. Keep the
-styles, scripts, images, and games folders beside index.html. Serve the files
-over HTTP or HTTPS so the site can load its animation modules.
+Website files
 
-The site loads its original typefaces from Google Fonts when online.
-Links to papers open their original sources. NightShift Drive uses WebGL 2.
+index.html is the home page. The site is served by GitHub Pages with styles, scripts, images, and games beside index.html. Serve the files over HTTP or HTTPS so the animation modules can load.
+
+The site loads its original typefaces from Google Fonts when online. Links to papers open their original sources. NightShift Drive uses WebGL 2.
+
+Original Design Portfolio export: published version 15, source revision 62c7a5322e6ea37a4a7b40b7ad819d68f9daae6a.

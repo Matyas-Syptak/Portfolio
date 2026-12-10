@@ -3,13 +3,40 @@
   const fonts = document.getElementById('portfolio-fonts');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const bursts = [];
-  let latestEmber = -Infinity;
+  const prefetched = new Set();
   let arriving = false;
   let layersStarted = false;
 
   function showFonts() { fonts.media = 'all'; }
   if (fonts.sheet) showFonts();
   else fonts.addEventListener('load', showFonts, { once: true });
+
+  // Warm likely next pages so section jumps reuse the cache.
+  function prefetch(href) {
+    try {
+      const url = new URL(href, location.href);
+      if (url.origin !== location.origin) return;
+      if (url.pathname === location.pathname) return;
+      const key = url.pathname + url.search;
+      if (prefetched.has(key)) return;
+      prefetched.add(key);
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.as = 'document';
+      link.href = url.pathname + url.search;
+      document.head.append(link);
+    } catch {
+      // Ignore malformed or unsupported URLs.
+    }
+  }
+
+  function prefetchNavTargets() {
+    for (const anchor of document.querySelectorAll('a[href]')) {
+      const href = anchor.getAttribute('href');
+      if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('http')) continue;
+      prefetch(href);
+    }
+  }
 
   // Background decoration is painted once per resize.
   function startBackdrop() {
@@ -89,95 +116,112 @@
     void Promise.allSettled(animations.map(animation => animation.finished)).then(() => discard(burst));
   }
 
-  function animateEmber(element) {
-    const haze = document.createElement('span');
-    haze.className = 'ember-haze';
-    element.append(haze);
-    const sparks = Array.from({ length: 15 }, () => {
-      const spark = document.createElement('span');
-      spark.className = 'ember-spark';
-      spark.style.setProperty('--size', (1.3 + Math.random() * 2.3) + 'px');
-      element.append(spark);
-      return spark;
-    });
-    // Sample Ember Lift's slowing trajectories into short, one-shot keyframes.
-    const animations = sparks.map(spark => {
-      const life = .5 + Math.random() * .47;
-      const vx = (Math.random() - .5) * 80;
-      const vy = -74 - Math.random() * 102;
-      const frames = [0, .12, .36, .66, 1].map(offset => {
-        const distance = (1 - Math.exp(-1.5 * offset * life)) / 1.5;
-        const x = vx * distance;
-        const y = vy * distance;
-        return {
-          offset,
-          opacity: Math.min(offset * 9, 1 - offset),
-          transform: `translate(${x}px, ${y}px) scale(${1 - .56 * offset})`,
-        };
-      });
-      return spark.animate(frames, { duration: life * 1000 });
-    });
-    animations.push(haze.animate([
-      { opacity: 0, transform: 'scale(.62)' },
-      { opacity: .62, offset: .2 },
-      { opacity: 0, transform: 'translateY(-38px) scale(1.45)' },
-    ], { duration: 880 }));
-    return animations;
-  }
-
   function clearBursts() {
     while (bursts.length) discard(bursts[0]);
   }
 
-  function startLayers() {
-    if (layersStarted || arriving || document.hidden) return;
-    layersStarted = true;
-    startBackdrop();
-    // Render the page and its seam snapshot before initializing the two canvases.
-    void Promise.allSettled([import('./ink-marbling.js'), import('./name.js')]);
+  function hideHeavyPaint() {
+    // Drop live canvases before the outgoing snapshot so the seam is cheaper.
+    for (const node of stage.querySelectorAll('.ink-marbling, #backdrop, #hero-shader-canvas')) {
+      node.style.visibility = 'hidden';
+    }
   }
 
+  function startLayers() {
+    if (layersStarted || document.hidden) return;
+    layersStarted = true;
+    startBackdrop();
+    const jobs = [import('./ink-marbling.js')];
+    if (document.getElementById('hero-title-shell')) jobs.push(import('./name.js'));
+    void Promise.allSettled(jobs);
+  }
+
+  // Create each button's field on first interaction and pause it when inactive.
+  for (const link of document.querySelectorAll('[data-theme="home"] .page-link')) {
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      const canvas = document.createElement('canvas');
+      canvas.className = 'button-marble';
+      canvas.setAttribute('aria-hidden', 'true');
+      link.prepend(canvas);
+      void import('./ink-marbling.js').then(({ initializeMarbling }) => initializeMarbling(link, canvas, true));
+    };
+    link.addEventListener('pointerenter', start, { once: true });
+    link.addEventListener('focusin', start, { once: true });
+  }
   function queueLayers() {
-    if (layersStarted || arriving || document.hidden) return;
+    if (layersStarted || document.hidden) return;
     requestAnimationFrame(() => {
-      if ('requestIdleCallback' in window) requestIdleCallback(startLayers, { timeout: 480 });
+      if ('requestIdleCallback' in window) requestIdleCallback(startLayers, { timeout: 180 });
       else setTimeout(startLayers, 0);
     });
   }
 
   window.addEventListener('pagereveal', event => {
-    if (!event.viewTransition) return;
+    if (!event.viewTransition) {
+      queueLayers();
+      return;
+    }
     arriving = true;
     // A skipped native transition still leaves an ordinary, usable navigation.
     void event.viewTransition.ready.catch(() => {});
-    const ready = () => {
+    // Start canvases as soon as the new page is ready, not after the seam ends.
+    const release = () => {
       arriving = false;
       queueLayers();
     };
-    void event.viewTransition.finished.then(ready, ready);
+    void event.viewTransition.ready.then(release, release);
+    void event.viewTransition.finished.then(() => { arriving = false; }, () => { arriving = false; });
   });
-  window.addEventListener('pageswap', clearBursts);
+  window.addEventListener('pageswap', () => {
+    clearBursts();
+    hideHeavyPaint();
+    prefetchNavTargets();
+  });
   window.addEventListener('pagehide', clearBursts);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) clearBursts();
     else queueLayers();
   });
   reducedMotion.addEventListener('change', clearBursts);
+  document.addEventListener('pointerenter', event => {
+    const anchor = event.target.closest?.('a[href]');
+    if (anchor) prefetch(anchor.getAttribute('href'));
+  }, true);
+  document.addEventListener('focusin', event => {
+    const anchor = event.target.closest?.('a[href]');
+    if (anchor) prefetch(anchor.getAttribute('href'));
+  });
   stage.addEventListener('click', event => {
     const word = event.target.closest('.effect-word');
-    if (word) {
+    if (word?.dataset.wordEffect === 'shake') {
+      // Restart immediately on repeated clicks without stacking animations.
+      if (!reducedMotion.matches && stage.animate) {
+        stage.getAnimations().filter(animation => animation.id === 'website-shake')
+          .forEach(animation => animation.cancel());
+        const shake = stage.animate([
+          { transform: 'translateX(0)' },
+          { transform: 'translateX(-7px)' },
+          { transform: 'translateX(6px)' },
+          { transform: 'translateX(-4px)' },
+          { transform: 'translateX(3px)' },
+          { transform: 'translateX(0)' },
+        ], { duration: 360, easing: 'ease-out' });
+        shake.id = 'website-shake';
+      }
+    } else if (word) {
       const rect = word.getBoundingClientRect();
       const x = event.detail ? event.clientX : rect.left + rect.width / 2;
       const y = event.detail ? event.clientY : rect.top + rect.height / 2;
       void import('./word-effects.js').then(({ animateWordEffect }) => {
         burstAt(x, y, 'word-burst', element => animateWordEffect(element, word));
       });
-    } else if (event.detail > 0 && !event.target.closest('a, button, summary, #hero-title-shell')) {
-      const now = performance.now();
-      if (now - latestEmber < 140) return;
-      latestEmber = now;
-      burstAt(event.clientX, event.clientY, 'ember-burst', animateEmber);
     }
   }, { passive: true });
+
   queueLayers();
+  if ('requestIdleCallback' in window) requestIdleCallback(prefetchNavTargets, { timeout: 900 });
+  else setTimeout(prefetchNavTargets, 200);
 })();

@@ -1,7 +1,5 @@
 // The catalog's Ink Marbling field, with a bounded canvas and site palettes.
-(() => {
-  const surface = document.querySelector('.hero');
-  const canvas = surface?.querySelector('.ink-marbling');
+export function initializeMarbling(surface, canvas, interactiveOnly = false) {
   const context = canvas?.getContext('2d', { alpha: false });
   if (!context) return;
 
@@ -42,8 +40,10 @@
     const rect = canvas.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const aspect = rect.width / rect.height;
-    const columns = clamp(Math.round(Math.sqrt(15_000 * aspect)), 45, 210);
-    const rows = clamp(Math.round(15_000 / columns), 52, 245);
+    // Fewer cells keeps section loads lighter while the field still reads as ink.
+    const budget = 7_200;
+    const columns = clamp(Math.round(Math.sqrt(budget * aspect)), 40, 150);
+    const rows = clamp(Math.round(budget / columns), 48, 170);
     if (columns === width && rows === height) return;
     width = columns;
     height = rows;
@@ -108,13 +108,14 @@
   }
 
   function active() {
-    return visible && !document.hidden && !reducedMotion.matches;
+    return visible && !document.hidden && !reducedMotion.matches &&
+      (!interactiveOnly || surface.matches(':hover, :focus-within'));
   }
 
   function tick(now) {
     frame = null;
     if (!active() || !ink) return;
-    const interval = 1000 / (pointer.pending || (pointer.inside && spin > 5) ? 30 : 18);
+    const interval = 1000 / (pointer.pending || (pointer.inside && spin > 5) ? 24 : 14);
     if (previous === null || now - previous >= interval - 1) {
       if (pointer.pending) updatePointer();
       advect(previous === null ? 0 : Math.min((now - previous) / 1000, .085));
@@ -181,6 +182,14 @@
   }).observe(surface);
   document.addEventListener('visibilitychange', sync);
   reducedMotion.addEventListener('change', sync);
+  if (interactiveOnly) {
+    for (const event of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) {
+      surface.addEventListener(event, () => requestAnimationFrame(sync));
+    }
+  }
   initialize();
   sync();
-})();
+}
+
+const hero = document.querySelector('.hero');
+if (hero) initializeMarbling(hero, hero.querySelector('.ink-marbling'));

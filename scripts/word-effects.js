@@ -38,10 +38,10 @@ const effects = {
         -27 * ease + 75 * progress ** 2, angle + progress * 4, 1 - .33 * progress),
   },
   pixels: {
-    count: 12, size: 4, duration: 540, easing: 'steps(2, end)',
+    count: 22, size: 5, duration: 850, easing: 'steps(4, end)',
     motion: ({ angle, radius, ease }) =>
-      transform(Math.round(Math.cos(angle) * radius * ease / 8) * 8,
-        Math.round(Math.sin(angle) * radius * ease / 8) * 8),
+      transform(Math.round(Math.cos(angle) * radius * ease * 1.35 / 8) * 8,
+        Math.round(Math.sin(angle) * radius * ease * 1.35 / 8) * 8),
   },
   orbit: {
     count: 10, size: 4, duration: 840,

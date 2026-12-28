@@ -811,3 +811,144 @@ body:has(> .site-footer) { min-height: calc(100svh + 160px); }
 /* Bring the resume printout closer to its heading on all screen sizes. */
 html:not([data-theme="home"]) .hero--resume { min-height: 0; }
 html:not([data-theme="home"]) .hero--resume .intro-layout { padding-bottom: clamp(12px, 2vw, 24px); }
+
+/* Temporary background catalog. Carbon & Cognac remains the unchanged default. */
+.palette-picker { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #faf5ed; white-space: nowrap; font: inherit; }
+.palette-picker select { max-width: 170px; padding: 6px 8px; border: 1px solid #a9a096; border-radius: 4px; color: #faf5ed; background: #263946; font: inherit; }
+.palette-picker select:focus-visible { outline: 2px solid #d6a16e; outline-offset: 2px; }
+html[data-palette="ivory"] { --master-surface: #f5efe4; }
+html[data-palette="sand"] { --master-surface: #e2e4df; }
+html[data-palette="linen"] { --master-surface: #e9e3d8; }
+html[data-palette="oat"] { --master-surface: #e8dccb; }
+html[data-palette="clay"] { --master-surface: #eadbd2; }
+html[data-palette]:not([data-palette="carbon"]) {
+  --footer-surface: var(--master-surface);
+  --footer-copyright: #655345;
+  --footer-link: #655345;
+  --footer-active: #3d2a20;
+  --footer-divider: #bcae9b;
+}
+html[data-palette]:not([data-palette="carbon"]) :is(.page-content, .games-content) { --ink: #382a22; --muted: #695448; --accent: #80532f; }
+html[data-theme="home"][data-palette]:not([data-palette="carbon"]) { --ink: #382a22; --muted: #695448; --accent: #80532f; }
+html[data-palette]:not([data-palette="carbon"]) :is(.hero--plain .section-title, .contact-details .section-title, .legal-content) { color: #382a22; }
+html[data-palette]:not([data-palette="carbon"]) .legal-content a { color: #80532f; }
+html[data-palette]:not([data-palette="carbon"]) .biology-content .entry-meta { color: #795627; }
+html[data-palette]:not([data-palette="carbon"]) .lab-entry + .lab-entry { border-color: #c5b6a3; }
+html[data-palette]:not([data-palette="carbon"]) .project-notes { background: #f4ede2; border-color: #c5b6a3; }
+html[data-theme="home"][data-palette]:not([data-palette="carbon"]) .hero-study-line {
+  --field-gradient: linear-gradient(90deg, #285f83, #326b70 48%, #356b4b);
+  --duke-gradient: linear-gradient(90deg, #315d87, #376d83);
+  --dku-gradient: linear-gradient(90deg, #316b79, #396f50);
+}
+@media (max-width: 700px) { .palette-picker select { max-width: 150px; } }
+/* On light palettes, finish the painted fade before body copy begins. */
+html[data-palette]:not([data-palette="carbon"]):not([data-theme="home"]) .hero :is(.ink-marbling, #backdrop),
+html[data-palette]:not([data-palette="carbon"]):not([data-theme="home"]) .hero::before {
+  height: 100%;
+  mask-image: linear-gradient(to bottom, #000 25%, rgba(0, 0, 0, .75) 53%, transparent 100%);
+}
+/* Research images scale to the available space on desktop and mobile. */
+.research-figure { margin: 28px 0 0; }
+.research-figure figcaption { margin-bottom: 10px; font-weight: 600; }
+.research-figure img { display: block; max-width: 100%; height: auto; }
+
+/* Navy and white experiment; earlier palettes and button effects remain available. */
+html[data-palette="navy"][data-palette] { --master-surface: #f7f9fc; --footer-surface: #f7f9fc; --footer-copyright: #526579; --footer-link: #526579; --footer-active: #18324c; --footer-divider: #d7dfe7; }
+html[data-palette="navy"][data-palette] body { background: #192f46; }
+html[data-palette="navy"][data-palette] .palette-picker select { background: #192f46; border-color: #9cabb8; }
+html[data-palette="navy"][data-palette] :is(.page-content, .games-content) { --ink: #20364c; --muted: #526579; --accent: #315a7d; }
+html[data-theme="home"][data-palette="navy"][data-palette] { --ink: #20364c; --muted: #526579; --accent: #315a7d; }
+html[data-palette="navy"][data-palette] :is(.hero--plain .section-title, .contact-details .section-title, .legal-content) { color: #20364c; }
+html[data-palette="navy"][data-palette] .biology-content .entry-meta, html[data-palette="navy"][data-palette] .legal-content a { color: #315a7d; }
+html[data-palette="navy"][data-palette] .project-notes { background: #edf2f6; border-color: #d7dfe7; }
+html[data-palette="navy"][data-palette] .lab-entry + .lab-entry { border-color: #d7dfe7; }
+html[data-theme="home"][data-palette="navy"][data-palette] .page-link { background: #fff; border: 1px solid #c8d3dd; color: #203b55; box-shadow: none; transition: background-color .18s ease, border-color .18s ease; }
+html[data-theme="home"][data-palette="navy"][data-palette] .page-link:hover, html[data-theme="home"][data-palette="navy"][data-palette] .page-link:focus-visible { background: #edf3f8; border-color: #6b849a; transform: none; }
+
+html[data-theme="home"][data-palette="navy"][data-palette] .page-link-description { color: #526579; }
+/* Research columns stay independent on wide screens and stack on mobile. */
+@media (min-width: 760px) {
+  .biology-content { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; column-gap: clamp(32px, 5vw, 72px); }
+  .biology-content .lab-entry + .lab-entry { border-top: 0; padding-top: 0; margin-top: 48px; }
+  .biology-content .reading-list { grid-column: 1 / -1; }
+}
+.research-figure img { width: 100%; background: #fff; }
+/* Show the saved glass field over the simplified navy cards on interaction. */
+html[data-theme="home"][data-palette="navy"][data-palette] .page-link:hover .button-marble.is-ready,
+html[data-theme="home"][data-palette="navy"][data-palette] .page-link:focus-visible .button-marble.is-ready { opacity: .4; }
+/* The ink itself becomes transparent, revealing the page through its moving contours. */
+html[data-palette]:not([data-palette="carbon"]):not([data-theme="home"]) .hero .ink-marbling {
+  mask-image: none;
+}
+html[data-palette]:not([data-palette="carbon"]):not([data-theme="home"]) .hero::before {
+  mask-image: linear-gradient(to bottom, #000 18%, rgba(0, 0, 0, .35) 58%, transparent 90%);
+}
+/* Biology experiment: curved paired surfaces retain rectangular, readable text. */
+.biology-content { display: block; }
+.research-showcase { --split: 50%; --curve: 0%; display: grid; grid-template-columns: minmax(0, var(--split)) minmax(0, 1fr); isolation: isolate; }
+.research-showcase .lab-entry { position: relative; z-index: 0; min-width: 0; padding: clamp(24px, 3vw, 42px); }
+.research-showcase .lab-entry::before { content: ''; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--pigment-mid) 9%, var(--master-surface)); border-radius: var(--curve) 0 0 var(--curve) / 40% 0 0 40%; }
+.research-showcase .lab-entry + .lab-entry { margin: 0; border: 0; padding: clamp(24px, 3vw, 42px); }
+.research-showcase .lab-entry + .lab-entry::before { background: color-mix(in srgb, var(--pigment-light) 14%, var(--master-surface)); border-radius: 0 var(--curve) var(--curve) 0 / 0 40% 40% 0; }
+.research-showcase .lab-entry + .lab-entry::after { content: ''; position: absolute; left: 0; top: 5%; bottom: 5%; width: 1px; background: color-mix(in srgb, var(--pigment-dark) 25%, transparent); }
+.biology-content .reading-list { margin-top: 40px; }
+@media (max-width: 759px) {
+  .research-showcase { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .research-showcase .lab-entry::before, .research-showcase .lab-entry + .lab-entry::before { border-radius: var(--curve) / 10%; }
+  .research-showcase .lab-entry + .lab-entry::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .research-showcase { --split: 50% !important; --curve: 18% !important; } }
+@media (max-width: 759px) { .research-showcase .lab-entry.is-touched::before { filter: brightness(.97); } }
+/* A touch highlights and gently expands only the decorative surface. */
+@media (max-width: 759px) and (prefers-reduced-motion: no-preference) {
+  .research-showcase .lab-entry::before { transition: transform .3s ease, filter .3s ease; }
+  .research-showcase .lab-entry.is-touched::before { transform: scaleX(1.025); }
+}
+/* Keep content in fixed columns; only the soft background fields move. */
+@media (min-width: 760px) {
+  .research-showcase { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .research-showcase .lab-entry::before { inset: -8% -18%; border-radius: 0; background: radial-gradient(ellipse at 70% 48%, color-mix(in srgb, var(--pigment-mid) 9%, transparent), transparent 70%); transform: translateX(calc((var(--split) - 50%) * 1.5)); }
+  .research-showcase .lab-entry + .lab-entry::before { border-radius: 0; background: radial-gradient(ellipse at 30% 48%, color-mix(in srgb, var(--pigment-light) 12%, transparent), transparent 70%); transform: translateX(calc((var(--split) - 50%) * 1.5)); }
+}
+.research-showcase .lab-entry + .lab-entry::after { display: none; }
+@media (max-width: 759px) {
+  .research-showcase .lab-entry::before, .research-showcase .lab-entry + .lab-entry::before { border-radius: 0; background: radial-gradient(ellipse at center, color-mix(in srgb, var(--pigment-mid) 9%, transparent), transparent 72%); }
+}
+/* The research content zooms as a unit; no cursor-following decoration. */
+.research-showcase { transform: scale(var(--research-scale, 1)); transform-origin: center top; }
+.research-showcase .lab-entry::before, .research-showcase .lab-entry + .lab-entry::before { display: none; }
+@media (prefers-reduced-motion: reduce) { .research-showcase { transform: none; } }
+/* A short introduction bridges the Biology heading and the two labs. */
+.biology-content .biology-intro { max-width: 68ch; margin: 0 auto clamp(28px, 4vw, 48px); text-align: center; }
+
+/* Brief topic lines make each lab's focus easy to scan. */
+.biology-content .research-topics { margin-top: 1em; font-size: .82em; font-weight: 600; letter-spacing: .025em; color: var(--accent); }
+.biology-content .research-topics span { padding-inline: .25em; opacity: .6; }
+
+/* About page: five layered placeholders, ready for personal photographs. */
+.photo-carousel { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: clamp(4px, 1.5vw, 18px); margin: 0 auto clamp(56px, 8vw, 104px); }
+.carousel-stage { position: relative; height: clamp(170px, 28vw, 320px); overflow: hidden; }
+.photo-frame { position: absolute; left: 50%; top: 50%; width: 25%; height: 85%; border-radius: 6px; background: #203b55; border: 1px solid #536e84; box-shadow: 0 5px 16px #10223424; transition: transform .48s ease, opacity .48s ease; }
+.photo-frame[data-position="0"] { z-index: 3; transform: translate(-50%, -50%) scale(1); }
+.photo-frame[data-position="-1"] { z-index: 2; transform: translate(-132%, -50%) scale(.82); opacity: .9; }
+.photo-frame[data-position="1"] { z-index: 2; transform: translate(32%, -50%) scale(.82); opacity: .9; }
+.photo-frame[data-position="-2"] { z-index: 1; transform: translate(-203%, -50%) scale(.67); opacity: .75; }
+.photo-frame[data-position="2"] { z-index: 1; transform: translate(103%, -50%) scale(.67); opacity: .75; }
+.photo-frame img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: inherit; }
+.carousel-arrow { width: 40px; height: 40px; border: 1px solid #70869a; border-radius: 50%; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+.carousel-arrow:hover { background: color-mix(in srgb, #203b55 12%, transparent); }
+.carousel-arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.personal-stories { display: grid; gap: clamp(44px, 7vw, 88px); }
+.personal-stories section { width: 48%; min-width: 0; }
+.personal-stories section:nth-child(odd) { justify-self: end; }
+.personal-stories section:nth-child(even) { justify-self: start; }
+.personal-page .personal-stories h2 { font: 500 clamp(1.35rem, 2.4vw, 2rem)/1.25 var(--display); margin: 0; }
+.personal-page .about-existing { margin-top: clamp(64px, 9vw, 110px); }
+@media (max-width: 600px) { .photo-carousel { grid-template-columns: 32px minmax(0, 1fr) 32px; } .carousel-arrow { width: 32px; height: 32px; } .carousel-stage { height: 165px; } .personal-stories section { width: 85%; } }
+@media (prefers-reduced-motion: reduce) { .photo-frame { transition: none; } }
+/* Dates sit quietly beneath each research role. */
+.biology-content .lab-dates { margin: 0 0 .25em; font-size: .82em; color: var(--muted); }
+
+/* A quiet external-link cue beside each lab heading. */
+.biology-content .lab-website-link { display: inline-block; font-size: .72em; color: var(--accent); opacity: .8; vertical-align: .12em; }
+.biology-content .lab-website-link:hover, .biology-content .lab-website-link:focus-visible { opacity: 1; text-decoration: underline; }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="about">
+<html lang="en" data-theme="about" data-palette="navy">
 <head>
   <meta name="tdm-reservation" content="1">
   <meta name="tdm-policy" content="https://matyas-syptak.github.io/Portfolio/copyright.html">
@@ -16,6 +16,7 @@
   <link id="portfolio-fonts" rel="stylesheet" media="print" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600&amp;display=swap">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600&amp;display=swap"></noscript>
   <script src="scripts/site.js" defer></script>
+  <script src="scripts/about-carousel.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -40,10 +41,26 @@
         </div>
       </div>
     </div>
-    <div class="page-content about-content">
-      <p>In the Kuang Lab, I study how muscle stem cells help repair skeletal muscle. In the CReAtE Lab, I use DNA sequences to help identify cultured microalgae.</p>
-      <p>Outside the lab, I make games, grow plants, and try out ideas for interactive websites.</p>
-      <p><a class="text-link" href="biology.html">See my biology work</a> or explore my <a class="text-link" href="projects.html">creative projects</a>.</p>
+    <div class="page-content about-content personal-page">
+      <section class="photo-carousel" aria-label="Personal photo carousel">
+        <button class="carousel-arrow" type="button" data-carousel="previous" aria-label="Previous photo">&#8592;</button>
+        <div class="carousel-stage" aria-label="Photo placeholders">
+          <div class="photo-frame" data-position="-2" aria-hidden="true"></div>
+          <div class="photo-frame" data-position="-1" aria-hidden="true"></div>
+          <div class="photo-frame" data-position="0" aria-hidden="true"></div>
+          <div class="photo-frame" data-position="1" aria-hidden="true"></div>
+          <div class="photo-frame" data-position="2" aria-hidden="true"></div>
+        </div>
+        <button class="carousel-arrow" type="button" data-carousel="next" aria-label="Next photo">&#8594;</button>
+        <p class="sr-only" aria-live="polite" data-carousel-status></p>
+      </section>
+      <div class="personal-stories">
+        <section><h2>Growing up in the Czech Republic</h2></section>
+        <section><h2>Studying Abroad! in my Junior Year of highschool</h2></section>
+        <section><h2>Duke Kunshan University and China!</h2></section>
+        <section><h2>Duke University</h2></section>
+        <section><h2>Future...</h2></section>
+      </div>
     </div>
   </main>
   <footer class="site-footer">

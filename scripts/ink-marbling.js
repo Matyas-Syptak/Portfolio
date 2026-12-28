@@ -1,6 +1,6 @@
 // The catalog's Ink Marbling field, with a bounded canvas and site palettes.
 export function initializeMarbling(surface, canvas, interactiveOnly = false) {
-  const context = canvas?.getContext('2d', { alpha: false });
+  const context = canvas?.getContext('2d', { alpha: !interactiveOnly });
   if (!context) return;
 
   const styles = getComputedStyle(surface);
@@ -103,6 +103,15 @@ export function initializeMarbling(surface, canvas, interactiveOnly = false) {
       pixels.data[j] = rgb[0];
       pixels.data[j + 1] = rgb[1];
       pixels.data[j + 2] = rgb[2];
+      // Let the moving ink determine the edge, with a soft fade that reaches
+      // transparent at the bottom. Buttons retain their original solid field.
+      if (!interactiveOnly && document.documentElement.dataset.palette !== 'carbon') {
+        const y = Math.floor(i / width) / Math.max(1, height - 1);
+        const fade = clamp((y - .48) / .52, 0, 1);
+        const smoothFade = fade * fade * (3 - 2 * fade);
+        const flow = clamp((ink[i] - .18) / .64, 0, 1);
+        pixels.data[j + 3] = Math.round(255 * (1 - smoothFade) * (1 - smoothFade * (.30 + .55 * flow)));
+      }
     }
     context.putImageData(pixels, 0, 0);
   }

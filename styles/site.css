@@ -952,3 +952,7 @@ html[data-palette]:not([data-palette="carbon"]):not([data-theme="home"]) .hero::
 /* A quiet external-link cue beside each lab heading. */
 .biology-content .lab-website-link { display: inline-block; font-size: .72em; color: var(--accent); opacity: .8; vertical-align: .12em; }
 .biology-content .lab-website-link:hover, .biology-content .lab-website-link:focus-visible { opacity: 1; text-decoration: underline; }
+
+/* Center the closing invitation to contact. */
+.personal-stories .personal-contact { width: 100%; justify-self: center; text-align: center; }
+.personal-contact a:hover, .personal-contact a:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
